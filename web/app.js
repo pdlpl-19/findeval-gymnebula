@@ -1,5 +1,5 @@
 // Front de GymNebula — SPA ligera que consume la API
-const API = window.API_URL || 'http://localhost:3000';
+const API = '';
 
 function msg(t) { document.getElementById('msg').textContent = t; }
 
@@ -42,14 +42,34 @@ function cabecera() { return { 'Authorization': 'Bearer ' + (localStorage.getIte
 async function mostrarApp() {
   document.getElementById('zona-login').hidden = true;
   document.getElementById('zona-app').hidden = false;
-  document.getElementById('hola').textContent = 'Hola, ' + localStorage.getItem('nombre');
+  document.getElementById('hola').textContent =
+    'Hola, ' + localStorage.getItem('nombre');
+
   const clases = await pedir(API + '/api/clases');
   const tb = document.querySelector('#tabla-clases tbody');
-  tb.innerHTML = '';
+
+  tb.replaceChildren();
+
   for (const c of clases) {
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td>' + c.nombre + '</td><td>' + c.horario + '</td><td>' + c.plazas_libres + '/' + c.aforo + '</td>' +
-      '<td><button onclick="reservar(' + c.id + ')">Reservar</button></td>';
+
+    const tdNombre = document.createElement('td');
+    tdNombre.textContent = c.nombre;
+
+    const tdHorario = document.createElement('td');
+    tdHorario.textContent = c.horario;
+
+    const tdPlazas = document.createElement('td');
+    tdPlazas.textContent = `${c.plazas_libres}/${c.aforo}`;
+
+    const tdAccion = document.createElement('td');
+    const boton = document.createElement('button');
+    boton.textContent = 'Reservar';
+    boton.addEventListener('click', () => reservar(c.id));
+
+    tdAccion.appendChild(boton);
+
+    tr.append(tdNombre, tdHorario, tdPlazas, tdAccion);
     tb.appendChild(tr);
   }
 }
