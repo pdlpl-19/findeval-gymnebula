@@ -1,0 +1,15 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+192.168.30.10 22/tcp on ens39 ALLOW IN    192.168.30.100            
+192.168.10.10 80/tcp on ens37 ALLOW IN    Anywhere                  
+192.168.10.10 443/tcp on ens37 ALLOW IN    Anywhere                  
+192.168.30.10 80/tcp on ens39 ALLOW IN    192.168.30.100            
+192.168.30.10 443/tcp on ens39 ALLOW IN    192.168.30.100            
+
+192.168.20.20 3000/tcp     ALLOW OUT   Anywhere on ens38         
+

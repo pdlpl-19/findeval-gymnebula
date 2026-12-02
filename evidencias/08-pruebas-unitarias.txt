@@ -1,0 +1,86 @@
+
+> gymnebula-api@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: rechaza peticiones sin token
+ok 1 - rechaza peticiones sin token
+  ---
+  duration_ms: 1.41953
+  type: 'test'
+  ...
+# Subtest: acepta un token válido de cliente
+ok 2 - acepta un token válido de cliente
+  ---
+  duration_ms: 3.366863
+  type: 'test'
+  ...
+# Subtest: rechaza un token de desafío MFA como sesión
+ok 3 - rechaza un token de desafío MFA como sesión
+  ---
+  duration_ms: 0.781027
+  type: 'test'
+  ...
+# Subtest: rechaza un cliente en rutas administrativas
+ok 4 - rechaza un cliente en rutas administrativas
+  ---
+  duration_ms: 0.52014
+  type: 'test'
+  ...
+# Subtest: rechaza un administrador sin MFA
+ok 5 - rechaza un administrador sin MFA
+  ---
+  duration_ms: 0.425433
+  type: 'test'
+  ...
+# Subtest: acepta un administrador con MFA
+ok 6 - acepta un administrador con MFA
+  ---
+  duration_ms: 0.571457
+  type: 'test'
+  ...
+# Subtest: rechaza tokens manipulados
+ok 7 - rechaza tokens manipulados
+  ---
+  duration_ms: 0.446673
+  type: 'test'
+  ...
+# Subtest: rechaza un administrador con MFA pero sin propósito de sesión
+ok 8 - rechaza un administrador con MFA pero sin propósito de sesión
+  ---
+  duration_ms: 0.393515
+  type: 'test'
+  ...
+# Subtest: cifra y descifra correctamente un secreto TOTP
+ok 9 - cifra y descifra correctamente un secreto TOTP
+  ---
+  duration_ms: 5.191993
+  type: 'test'
+  ...
+# Subtest: rechaza un secreto cifrado manipulado
+ok 10 - rechaza un secreto cifrado manipulado
+  ---
+  duration_ms: 0.590436
+  type: 'test'
+  ...
+# Subtest: rechaza códigos MFA con formato incorrecto
+ok 11 - rechaza códigos MFA con formato incorrecto
+  ---
+  duration_ms: 0.254334
+  type: 'test'
+  ...
+# Subtest: genera un código QR de configuración MFA
+ok 12 - genera un código QR de configuración MFA
+  ---
+  duration_ms: 33.855714
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 354.989011
